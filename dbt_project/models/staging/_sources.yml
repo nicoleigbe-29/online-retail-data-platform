@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: shop_raw
+    description: >
+      Raw copies of the Supabase `shop` tables, loaded by src/main.py into the
+      warehouse `staging` schema. Columns match the source, plus _loaded_at and
+      _batch_id written by the loader.
+    schema: staging
+    loaded_at_field: _loaded_at
+    freshness:                      # `dbt source freshness`
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: categories
+        columns:
+          - name: category_id
+            data_tests: [unique, not_null]
+      - name: customers
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+      - name: addresses
+        columns:
+          - name: address_id
+            data_tests: [unique, not_null]
+      - name: products
+        columns:
+          - name: product_id
+            data_tests: [unique, not_null]
+      - name: orders
+        columns:
+          - name: order_id
+            data_tests: [unique, not_null]
+      - name: order_items
+        columns:
+          - name: order_item_id
+            data_tests: [unique, not_null]
+      - name: payments
+        columns:
+          - name: payment_id
+            data_tests: [unique, not_null]
