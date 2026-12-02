@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_categories
+    description: Cleaned categories. One row per category_id.
+    columns:
+      - name: category_id
+        data_tests: [unique, not_null]
+
+  - name: stg_customers
+    description: Cleaned customers. One row per customer_id; master_customer_id groups duplicate accounts of the same person (same email).
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: master_customer_id
+        data_tests: [not_null]
+
+  - name: stg_addresses
+    description: Cleaned addresses with standardised city, state and country.
+    columns:
+      - name: address_id
+        data_tests: [unique, not_null]
+
+  - name: stg_products
+    description: Cleaned products. Invalid prices set to null and flagged.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: stg_orders
+    description: Cleaned order headers with a standardised order_status.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pending, processing, shipped, delivered, cancelled, returned, unknown]
+
+  - name: stg_order_items
+    description: Cleaned order lines. is_valid = false for quantity/price <= 0.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+
+  - name: stg_payments
+    description: Cleaned payment attempts with standardised method and status.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: payment_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [success, failed, refunded, pending, unknown]
