@@ -20,3 +20,4 @@ dbt_project/logs/
 .DS_Store
 .vscode/
 .idea/
+dbt_project/.user.yml
