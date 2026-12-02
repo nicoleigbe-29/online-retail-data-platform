@@ -1,0 +1,24 @@
+# secrets
+.env
+profiles.yml
+!dbt_project/profiles.example.yml
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# logs and run output
+logs/*
+!logs/.gitkeep
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
