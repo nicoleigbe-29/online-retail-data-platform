@@ -1,0 +1,38 @@
+flowchart LR
+    classDef src fill:#e8f0fe,stroke:#4a6fa5
+    classDef stg fill:#eef7ee,stroke:#4a8a4a
+    classDef snap fill:#fff4e0,stroke:#c08a2a
+    classDef mart fill:#fdeaea,stroke:#b04a4a
+    classDef seed fill:#f1ecf8,stroke:#7a5aa5
+
+    s_cat[categories]:::src --> stg_categories:::stg
+    s_cus[customers]:::src --> stg_customers:::stg
+    s_add[addresses]:::src --> stg_addresses:::stg
+    s_pro[products]:::src --> stg_products:::stg
+    s_ord[orders]:::src --> stg_orders:::stg
+    s_itm[order_items]:::src --> stg_order_items:::stg
+    s_pay[payments]:::src --> stg_payments:::stg
+
+    state_region:::seed
+    stg_customers --> int_customer_profile:::stg
+    stg_addresses --> int_customer_profile
+    state_region --> int_customer_profile
+    int_customer_profile --> snap_customers:::snap
+    stg_products --> snap_products:::snap
+
+    snap_customers --> dim_customer:::mart
+    snap_products --> dim_product:::mart
+    stg_categories --> dim_product
+    stg_addresses --> dim_address:::mart
+    state_region --> dim_address
+    stg_orders --> dim_date:::mart
+
+    stg_order_items --> fact_order_items:::mart
+    stg_orders --> fact_order_items
+    dim_customer --> fact_order_items
+    dim_product --> fact_order_items
+    dim_address --> fact_order_items
+
+    stg_payments --> fact_payments:::mart
+    stg_orders --> fact_payments
+    dim_customer --> fact_payments

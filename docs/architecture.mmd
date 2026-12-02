@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph SRC["Source: Supabase PostgreSQL (read-only)"]
+        S[("shop schema<br/>7 OLTP tables")]
+    end
+    subgraph PY["Extract + Load: Python (src/main.py)"]
+        E["extract.py<br/>chunked, read-only<br/>updated_at watermark"]
+        L["load.py<br/>upsert ON CONFLICT<br/>1 transaction per table"]
+        R["retries x3 + logs/*.log"]
+    end
+    subgraph WH["Warehouse: retail_dw (PostgreSQL)"]
+        ST[("staging<br/>raw copies")]
+        ETL[("etl<br/>watermarks<br/>pipeline_run_log")]
+        subgraph DBT["dbt (src/run_dbt.py build)"]
+            STG["stg_* views<br/>clean + standardise"]
+            SNAP["snapshots<br/>SCD Type 2"]
+            AN[("analytics<br/>star schema<br/>2 facts, 4 dims")]
+        end
+    end
+    Q["sql/analysis_queries.sql<br/>5 business questions"]
+
+    S -->|"full: categories, products<br/>incremental: others"| E --> L --> ST
+    L -.-> ETL
+    ST --> STG --> SNAP --> AN
+    STG --> AN
+    AN --> Q
