@@ -5,7 +5,7 @@ incremental load picks up only new or changed rows.
 It:
   * inserts new orders (+ items + payments)
   * moves some existing orders forward in status (pending -> processing -> ...)
-  * changes a customer's city and a product's price (to exercise SCD Type 2)
+  * moves a random customer to another city and raises product 1's price (to exercise SCD Type 2)
 
 Usage:
     python tests/mock_source/simulate_changes.py "postgresql://user:pass@localhost:5432/mock_source"
@@ -58,15 +58,17 @@ def main(dsn):
                         (NEXT[st], now, order_id))
             moved += 1
 
-        cur.execute("update shop.addresses set city='Abuja', state='FCT', updated_at=%s "
-                    "where address_id = (select min(address_id) from shop.addresses where is_default) "
-                    "returning customer_id", (now,))
+        city, state = random.choice([("Abuja", "FCT"), ("Enugu", "Enugu"), ("Kano", "Kano"), ("Uyo", "Akwa Ibom")])
+        cur.execute("update shop.addresses set city=%s, state=%s, updated_at=%s "
+                    "where address_id = (select address_id from shop.addresses where is_default "
+                    "and coalesce(city, '') <> %s order by random() limit 1) "
+                    "returning customer_id", (city, state, now, city))
         moved_cust = cur.fetchone()[0]
         cur.execute("update shop.customers set updated_at=%s where customer_id=%s", (now, moved_cust))
         cur.execute("update shop.products set unit_price = round(abs(unit_price)*1.10, 2), updated_at=%s "
                     "where product_id = 1", (now,))
     print(f"inserted {new_orders} new orders, advanced {moved} order statuses, "
-          f"moved customer {moved_cust} to Abuja, raised price of product 1 by 10%")
+          f"moved customer {moved_cust} to {city}, raised price of product 1 by 10%")
 
 
 if __name__ == "__main__":
