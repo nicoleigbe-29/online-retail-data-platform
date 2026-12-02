@@ -37,7 +37,6 @@ def max_cursor(df, current):
 
 
 def load_table(table: TableConfig, src: Engine, wh: Engine, run_id: str):
-    @db.with_retry
     def _attempt(attempt: int = 1):
         with wh.connect() as c:
             watermark = None if table.load_type == "full" else get_watermark(c, table.name)
@@ -75,7 +74,8 @@ def load_table(table: TableConfig, src: Engine, wh: Engine, run_id: str):
                  table.name, rows_read, rows_loaded, time.time() - t0, new_cursor)
         return rows_read, rows_loaded
 
-    return _attempt()
+    _attempt.__name__ = f"load of {table.name}"     # readable retry messages
+    return db.with_retry(_attempt)()
 
 
 def parse_args():
