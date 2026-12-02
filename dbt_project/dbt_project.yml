@@ -1,0 +1,43 @@
+name: retail_dw
+version: "1.0.0"
+config-version: 2
+profile: retail_dw
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Revenue only counts orders in these statuses (cancelled / returned do not).
+  revenue_statuses: ["pending", "processing", "shipped", "delivered"]
+  # Set to true if the source stores discount_pct as a fraction (0.10) instead
+  # of a percentage (10). Check min/max in docs/source_profile.md.
+  discount_is_fraction: false
+  # Open-ended dates used for SCD Type 2 validity ranges
+  scd_start: "1900-01-01"
+  scd_end: "9999-12-31"
+
+models:
+  retail_dw:
+    staging:
+      +schema: stg            # cleaned views over the raw staging tables
+      +materialized: view
+    intermediate:
+      +schema: stg
+      +materialized: view
+    marts:
+      +schema: analytics      # the star schema analysts query
+      +materialized: table
+
+seeds:
+  retail_dw:
+    +schema: analytics
+
+snapshots:
+  retail_dw:
+    +schema: snapshots

@@ -1,7 +1,5 @@
 # secrets
 .env
-profiles.yml
-!dbt_project/profiles.example.yml
 
 # python
 .venv/
