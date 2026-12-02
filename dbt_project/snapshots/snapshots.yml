@@ -1,0 +1,21 @@
+# SCD Type 2 history (stretch goal). `dbt build` / `dbt snapshot` compares the
+# current staging data with the last snapshot and closes the old version when
+# a tracked column changes. dbt_valid_to is 9999-12-31 for the current version.
+snapshots:
+  - name: snap_customers
+    relation: ref('int_customer_profile')
+    description: History of each customer's details, most importantly city/state.
+    config:
+      unique_key: customer_id
+      strategy: check
+      check_cols: [email, first_name, last_name, city, state, country, is_active, master_customer_id]
+      dbt_valid_to_current: "'9999-12-31'::timestamp"
+
+  - name: snap_products
+    relation: ref('stg_products')
+    description: History of each product's price, cost, name and category.
+    config:
+      unique_key: product_id
+      strategy: check
+      check_cols: [unit_price, cost_price, category_id, product_name, is_active]
+      dbt_valid_to_current: "'9999-12-31'::timestamp"
