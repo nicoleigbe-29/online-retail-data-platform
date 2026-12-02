@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: state_region
+    description: >
+      Maps a cleaned, lower-cased state name to its canonical spelling and a
+      sales region (Nigerian geopolitical zones; US Census regions). Add rows
+      here if docs/source_profile.md shows states that are not covered.
+    config:
+      column_types: {state_key: text, state_name: text, region: text, country: text}
+    columns:
+      - name: state_key
+        data_tests: [unique, not_null]
+      - name: region
+        data_tests: [not_null]

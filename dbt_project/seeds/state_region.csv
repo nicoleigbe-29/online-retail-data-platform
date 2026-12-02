@@ -1,0 +1,91 @@
+state_key,state_name,region,country
+benue,Benue,North Central,Nigeria
+kogi,Kogi,North Central,Nigeria
+kwara,Kwara,North Central,Nigeria
+nasarawa,Nasarawa,North Central,Nigeria
+niger,Niger,North Central,Nigeria
+plateau,Plateau,North Central,Nigeria
+fct,FCT,North Central,Nigeria
+adamawa,Adamawa,North East,Nigeria
+bauchi,Bauchi,North East,Nigeria
+borno,Borno,North East,Nigeria
+gombe,Gombe,North East,Nigeria
+taraba,Taraba,North East,Nigeria
+yobe,Yobe,North East,Nigeria
+jigawa,Jigawa,North West,Nigeria
+kaduna,Kaduna,North West,Nigeria
+kano,Kano,North West,Nigeria
+katsina,Katsina,North West,Nigeria
+kebbi,Kebbi,North West,Nigeria
+sokoto,Sokoto,North West,Nigeria
+zamfara,Zamfara,North West,Nigeria
+abia,Abia,South East,Nigeria
+anambra,Anambra,South East,Nigeria
+ebonyi,Ebonyi,South East,Nigeria
+enugu,Enugu,South East,Nigeria
+imo,Imo,South East,Nigeria
+akwa ibom,Akwa Ibom,South South,Nigeria
+bayelsa,Bayelsa,South South,Nigeria
+cross river,Cross River,South South,Nigeria
+delta,Delta,South South,Nigeria
+edo,Edo,South South,Nigeria
+rivers,Rivers,South South,Nigeria
+ekiti,Ekiti,South West,Nigeria
+lagos,Lagos,South West,Nigeria
+ogun,Ogun,South West,Nigeria
+ondo,Ondo,South West,Nigeria
+osun,Osun,South West,Nigeria
+oyo,Oyo,South West,Nigeria
+abuja,FCT,North Central,Nigeria
+federal capital territory,FCT,North Central,Nigeria
+connecticut,Connecticut,Northeast,United States
+maine,Maine,Northeast,United States
+massachusetts,Massachusetts,Northeast,United States
+new hampshire,New Hampshire,Northeast,United States
+rhode island,Rhode Island,Northeast,United States
+vermont,Vermont,Northeast,United States
+new jersey,New Jersey,Northeast,United States
+new york,New York,Northeast,United States
+pennsylvania,Pennsylvania,Northeast,United States
+illinois,Illinois,Midwest,United States
+indiana,Indiana,Midwest,United States
+michigan,Michigan,Midwest,United States
+ohio,Ohio,Midwest,United States
+wisconsin,Wisconsin,Midwest,United States
+iowa,Iowa,Midwest,United States
+kansas,Kansas,Midwest,United States
+minnesota,Minnesota,Midwest,United States
+missouri,Missouri,Midwest,United States
+nebraska,Nebraska,Midwest,United States
+north dakota,North Dakota,Midwest,United States
+south dakota,South Dakota,Midwest,United States
+delaware,Delaware,South,United States
+florida,Florida,South,United States
+georgia,Georgia,South,United States
+maryland,Maryland,South,United States
+north carolina,North Carolina,South,United States
+south carolina,South Carolina,South,United States
+virginia,Virginia,South,United States
+district of columbia,District Of Columbia,South,United States
+west virginia,West Virginia,South,United States
+alabama,Alabama,South,United States
+kentucky,Kentucky,South,United States
+mississippi,Mississippi,South,United States
+tennessee,Tennessee,South,United States
+arkansas,Arkansas,South,United States
+louisiana,Louisiana,South,United States
+oklahoma,Oklahoma,South,United States
+texas,Texas,South,United States
+arizona,Arizona,West,United States
+colorado,Colorado,West,United States
+idaho,Idaho,West,United States
+montana,Montana,West,United States
+nevada,Nevada,West,United States
+new mexico,New Mexico,West,United States
+utah,Utah,West,United States
+wyoming,Wyoming,West,United States
+alaska,Alaska,West,United States
+california,California,West,United States
+hawaii,Hawaii,West,United States
+oregon,Oregon,West,United States
+washington,Washington,West,United States
