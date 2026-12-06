@@ -35,7 +35,7 @@ select
     month_start = date_trunc('month', current_date)::date   as is_partial_month
 from monthly
 order by month_start;
--- Interpretation: <fill in after running on the real data>
+-- Interpretation: Revenue greows from 3.39M in Feb to a peak of 9.50M in Oct, with small dips in Mar, May and Sep. Nov falls 28.8% to 6.76M. Jan (0.39M) is low because the data starts in late January,, and Dec (0.17M, -97.5%) is only a partial month, so it is not a real decline.
 
 
 -- ---------------------------------------------------------------------
@@ -67,7 +67,7 @@ select category_name, rank_in_category, product_id, product_name,
 from ranked
 where rank_in_category <= 5
 order by category_name, rank_in_category;
--- Interpretation: <fill in after running on the real data>
+-- Interpretation:  in the categories checked, Electronics leads (smart Watch 4.52M,Bluethoot speaker 2.73M), then Fashion (Canvas Sneakers 2.51M) and Beauty (Electronic shaver 1.86M). Book earn least (top product 612k).
 
 
 -- ---------------------------------------------------------------------
@@ -126,7 +126,7 @@ select tier, count(*) as customers, round(min(lifetime_value), 2) as min_ltv,
 from tiered
 group by tier
 order by min(lifetime_value) desc;
--- Interpretation: <fill in after running on the real data>
+-- Interpretation: The top third (Gold, 100 customers) brings 55.8% of revenue, silver 30% and Bronze 13.7%. A Gold customer is worth about 356k on average, four times a Bronze one (88k).
 
 
 -- ---------------------------------------------------------------------
@@ -147,7 +147,7 @@ select
 from analytics.fact_payments
 group by payment_method
 order by success_rate_pct desc;
--- Interpretation: <fill in after running on the real data>
+-- Interpretation: bank transfer succeds most (88.3%) and card least (83.5%). All five methods are within 5 points, so no method is clearly unreliaable.
 
 
 -- ---------------------------------------------------------------------
@@ -181,4 +181,4 @@ from customer_months cm
 join first_month fm using (master_customer_id)
 group by cm.month_start
 order by cm.month_start;
--- Interpretation: <fill in after running on the real data>
+-- Interpretation: New customers peak in Feb (55) and fall to 11 in Nov, 3 to 89. By Nov, 89% of active customers are returning. dec is only a partial month.

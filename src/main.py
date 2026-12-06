@@ -28,7 +28,7 @@ log = get_logger()
 
 def max_cursor(df, current):
     """Highest coalesce(updated_at, created_at) seen so far."""
-    col = df["updated_at"].fillna(df["created_at"]) if "updated_at" in df else df["created_at"]
+    col = df["updated_at"].fillna(df["created_at"]) if "updated_at" in df else df ["created_at"]
     m = col.max()
     if m is None or m != m:          # None or NaT
         return current
@@ -40,8 +40,8 @@ def load_table(table: TableConfig, src: Engine, wh: Engine, run_id: str):
     def _attempt(attempt: int = 1):
         with wh.connect() as c:
             watermark = None if table.load_type == "full" else get_watermark(c, table.name)
-        log_id = log_run_start(wh, run_id, table, attempt, watermark)
-        mode = "FULL" if table.load_type == "full" else (
+            log_id = log_run_start(wh, run_id, table, attempt, watermark)
+            mode = "FULL" if table.load_type == "full" else (
             f"INCREMENTAL since {watermark:%Y-%m-%d %H:%M:%S}" if watermark else "INCREMENTAL (initial load)")
         log.info("[%s] start %s (attempt %d)", table.name, mode, attempt)
 

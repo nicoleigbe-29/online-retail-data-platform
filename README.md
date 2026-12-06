@@ -137,13 +137,17 @@ lost; duplicate accounts grouped by `master_customer_id`. See [warehouse_erd.md]
 **You need:** Python 3.10+, Git, and a local PostgreSQL server (the warehouse), plus the read-only
 source credentials from the instructor.
 
+Unzip the project folder and open a treminal inside it.
+
+
+
 ```bash
-git clone <your-repo-url> retail-data-platform
+
 cd retail-data-platform
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate          
 pip install -r requirements.txt
-cp .env.example .env               # Windows: copy .env.example .env
+cp .env.example .env               
 ```
 
 Create the warehouse database (once), e.g. in `psql` or pgAdmin:
@@ -170,7 +174,7 @@ it reads the same variables.
 **Test the connection first** (runs `select count(*) from shop.customers`):
 
 ```bash
-python src/main.py --check
+python3 src/main.py --check
 ```
 
 ---
@@ -199,7 +203,7 @@ python src/main.py --full-refresh             # forget watermarks and reload eve
 python src/run_dbt.py test                    # tests only
 python src/run_dbt.py source freshness        # warn if staging data is > 24h old
 python src/run_dbt.py docs generate           # then: python src/run_dbt.py docs serve
-python -m unittest discover -s tests -v       # unit tests for the pipeline logic
+python3 -m unittest discover -s tests -v       # unit tests for the pipeline logic
 ```
 
 `src/run_dbt.py` is a thin wrapper around dbt. It loads `.env` first, so the same command works on
@@ -242,16 +246,20 @@ order by id desc
 limit 20;
 ```
 
-### Evidence: incremental run after new data arrived
+### Evidence: incremental re-run with no new data
 
 ```
-[orders]      start INCREMENTAL since 2026-11-30 11:59:10 (attempt 1)
-[orders]      done: 103 rows read, 100 rows inserted/updated   <- 40 new orders + 60 status changes
-[order_items] done: 89 rows read, 80 rows inserted/updated     <- only the new lines
-[payments]    done: 42 rows read, 40 rows inserted/updated
+[categories]  done:   8  rows read, 8 rows inserted/updated    <- full reload
+[products]    done:  48 rows read, 48 rows inserted/updated   <- full reload
+[customers]   done:  1 rows read, 0 rows inserted/updated     
+[addresses]   done:  1 rows read, 0 rows inserted/updated
+[orders]      done:  10 rows read, 0 rows inserted/updated
+[order_items] done: 15 rows read, 0 rows inserted/updated
+[payments]    done: 11 rows read, 0 rows inserted/updated
+
 ```
 
-(The extra rows read come from the 10-minute look-back window. They are skipped, not duplicated.)
+The first run loaded all 7,565 rows. This second run, with no with data in the source, inserted nothing into the five incremental tables. The few rows read come from the 10-minute look-back window and are skipped, not duplicated.
 
 ### Evidence: what happens when a run fails, and how it recovers
 
@@ -265,19 +273,7 @@ INFO  | Pipeline run 20261202T120032-27021b FAILED (no tables loaded)
 
 Recovery: fix `.env` and run again. Nothing was written.
 
-**Connection dropped in the middle of `order_items`:** the warehouse transaction rolls back (no
-half-loaded table, watermark unchanged), the loader waits and retries, and attempt 2 succeeds:
 
-```
-INFO    | [order_items] start INCREMENTAL (initial load) (attempt 1)
-WARNING | Attempt 1/3 of load of order_items failed (server closed the connection unexpectedly). Retrying in 5s
-INFO    | [order_items] start INCREMENTAL (initial load) (attempt 2)
-INFO    | [order_items] done: 38862 rows read ...
-```
-
-`etl.pipeline_run_log` keeps both attempts (`failed`, 15,600 rows read, then `success`), and
-staging still has exactly one row per `order_item_id`. If all 3 attempts fail, the run exits with
-code 1. The next run simply starts again from the last committed watermark.
 
 ---
 
@@ -293,7 +289,7 @@ code 1. The next run simply starts again from the last committed watermark.
 | Snapshots | `snap_customers` (location), `snap_products` (price): SCD Type 2 |
 | Tests | **66 tests**: `unique`, `not_null`, `relationships`, `accepted_values`, plus singular tests for valid amounts, non-overlapping SCD2 versions, and an order-total reconciliation **warning** |
 
-Lineage (my diagram; the screenshot of `dbt docs serve` goes in `docs/lineage_graph.png`):
+Lineage (my diagram; the screenshot of `dbt docs serve` is in `docs/lineage_graph.png`):
 
 ![Lineage](docs/lineage_diagram.png)
 

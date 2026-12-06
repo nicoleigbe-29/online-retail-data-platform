@@ -30,8 +30,8 @@ def _make_engine(s: DbSettings, app_name: str) -> Engine:
     )
     return create_engine(
         url,
-        pool_size=1,            # the shared source has few connections: use one
-        max_overflow=0,
+        pool_size=3,            # the shared source has few connections: use one
+        max_overflow=2,
         pool_pre_ping=True,     # detect dropped connections before using them
         connect_args={"sslmode": s.sslmode, "connect_timeout": 15, "application_name": app_name},
     )
