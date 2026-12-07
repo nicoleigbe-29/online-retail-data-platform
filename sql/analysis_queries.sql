@@ -35,7 +35,7 @@ select
     month_start = date_trunc('month', current_date)::date   as is_partial_month
 from monthly
 order by month_start;
--- Interpretation: Revenue greows from 3.39M in Feb to a peak of 9.50M in Oct, with small dips in Mar, May and Sep. Nov falls 28.8% to 6.76M. Jan (0.39M) is low because the data starts in late January,, and Dec (0.17M, -97.5%) is only a partial month, so it is not a real decline.
+-- Interpretation: Revenue grows from 3.39M in Feb to a peak of 9.50M in Oct, with small dips in Mar, May and Sep. Nov falls 28.8% to 6.76M. Jan (0.39M) is low because the data starts in late January, and Dec (0.17M, -97.5%) is only a partial month, so it is not a real decline.
 
 
 -- ---------------------------------------------------------------------
@@ -67,7 +67,7 @@ select category_name, rank_in_category, product_id, product_name,
 from ranked
 where rank_in_category <= 5
 order by category_name, rank_in_category;
--- Interpretation:  in the categories checked, Electronics leads (smart Watch 4.52M,Bluethoot speaker 2.73M), then Fashion (Canvas Sneakers 2.51M) and Beauty (Electronic shaver 1.86M). Book earn least (top product 612k).
+-- Interpretation:  in the categories checked, Electronics leads (smart Watch 4.52M,Bluetooth speaker 2.73M), then Fashion (Canvas Sneakers 2.51M) and Beauty (Electronic shaver 1.86M). Book earn least (top product 612k).
 
 
 -- ---------------------------------------------------------------------
@@ -147,15 +147,15 @@ select
 from analytics.fact_payments
 group by payment_method
 order by success_rate_pct desc;
--- Interpretation: bank transfer succeds most (88.3%) and card least (83.5%). All five methods are within 5 points, so no method is clearly unreliaable.
+-- Interpretation: bank transfer succeeds most (88.3%) and card least (83.5%). All five methods are within 5 points, so no method is clearly unreliable.
 
 
 -- ---------------------------------------------------------------------
 -- Q5. New vs returning customers per month
 -- A customer (person) is NEW in the month of their first order and
 -- RETURNING in any later month in which they order again.
--- All placed orders count, including cancelled ones, because this is about
--- customer behaviour, not revenue.
+-- All customers with valid order lines are counted, including cancelled orders where valid lines exist. Orders without valid fact lines are not represented.
+
 -- ---------------------------------------------------------------------
 with customer_months as (
     select distinct
@@ -180,5 +180,5 @@ select
 from customer_months cm
 join first_month fm using (master_customer_id)
 group by cm.month_start
-order by cm.month_start;
--- Interpretation: New customers peak in Feb (55) and fall to 11 in Nov, 3 to 89. By Nov, 89% of active customers are returning. dec is only a partial month.
+order by cm.month_start; 
+-- Interpretation: New customers peak in February (55) and decline to 11 in November. By November, returning customers make up 89% of active customers. December is only a partial month.

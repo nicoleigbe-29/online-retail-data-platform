@@ -1,13 +1,13 @@
 # Source data profile
 
-Generated 2026-12-06 09:45 from schema `shop` by `src/explore.py`. Read-only.
+Generated 2026-12-07 14:33 from schema `shop` by `src/explore.py`. Read-only.
 
 
 ## Data quality checks
 
 | check | rows affected |
 |---|---|
-| customers: duplicate emails (case/space-insensitive) | 10 | 
+| customers: duplicate emails (case/space-insensitive) | 10 |
 | customers: missing email | 15 |
 | customers: email with spaces or upper case | 18 |
 | customers: missing first or last name | 0 |
