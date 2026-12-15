@@ -1,0 +1,19 @@
+
+version: 2
+
+sources:
+  - name: retail_source
+    schema: staging
+    description: Raw data loaded from the Supabase shop schema into the warehouse.
+
+    tables:
+      - name: addresses
+      - name: categories
+      - name: customers
+      - name: order_items
+      - name: orders
+      - name: payments
+      - name: products
+
+
+
