@@ -1,0 +1,6 @@
+"payment_method","total_payments","successful_payments","success_rate_pct"
+"pay_on_delivery",313,249,79.55
+"bank_transfer",349,277,79.37
+"wallet",307,233,75.90
+"ussd",327,247,75.54
+"card",287,216,75.26
