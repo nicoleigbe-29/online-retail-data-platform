@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+logs/
+dbt_project/target/
+.DS_Store
+dbt_project/logs/
+/retail_analytics/
+.pytest_cache/
+*.pyc

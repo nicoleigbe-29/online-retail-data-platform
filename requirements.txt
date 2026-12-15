@@ -1,0 +1,7 @@
+pandas
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+dbt-core==1.10.23
+dbt-postgres==1.9.1
+pytest
