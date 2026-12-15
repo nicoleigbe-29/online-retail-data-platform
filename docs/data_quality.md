@@ -30,7 +30,7 @@ The following cleaning activities were implemented:
 
 ## 4. Data Quality Tests
 
-Nine dbt data tests were implemented and passed.
+Nine dbt data tests were implemented and passed successfully.
 
 The tests check:
 
@@ -40,7 +40,17 @@ The tests check:
 - Order statuses are not null.
 - Order item IDs are unique and not null.
 
-The complete dbt build finished successfully with 25 passing operations and no errors or warnings.
+The latest dbt test run completed successfully:
+
+- PASS: 9
+- WARN: 0
+- ERROR: 0
+- SKIP: 0
+- TOTAL: 9
+
+All nine data tests passed, confirming that the configured uniqueness and not-null constraints are working correctly.
+
+
 
 ## 5. Incremental Loading and Duplicate Prevention
 
