@@ -58,7 +58,9 @@ retail-data-platform-independent/
 ├── docs/
 │   ├── data_quality.md
 │   ├── warehouse_erd.md
-│   └── warehouse_grain.md
+│   ├── warehouse_grain.md
+│   ├── business_analysis.md
+│   └── demo_script.md
 │
 ├── tests/
 ├── .env.example
@@ -158,23 +160,32 @@ Five SQL analysis questions are included in `sql/analysis/`:
 5. New and returning customers each month.
 
 The query results are saved as CSV files alongside the SQL queries.
+
 ## 10. Data Quality and Testing
 Data cleaning is performed in dbt staging models.
 
-The project includes 66 dbt data tests covering data quality, uniqueness, not-null constraints and other validation checks.
+The current project includes nine dbt data tests covering uniqueness and not-null constraints.
 
-The latest dbt build completed with 82 passes, 1 warning and 0 errors. The warning relates to order total reconciliation and is documented in `docs/data_quality.md`.
+The latest dbt test execution completed successfully:
+
+- Passed: 9
+- Warnings: 0
+- Errors: 0
+
+Two dbt snapshots, `customers_snapshot` and `products_snapshot`, also executed successfully.
 
 Further details are documented in `docs/data_quality.md`
 
 
-## 11. Warehouse Documentation
+## 11. Project Documentation
 
-The warehouse table grain and table relationships are documented in:
+The following documents provide additional information about the project:
 
 - `docs/warehouse_grain.md` – explains the grain of the warehouse tables.
 - `docs/warehouse_erd.md` – shows the warehouse tables and their relationships.
-
+- `docs/data_quality.md` – documents data quality issues, cleaning activities, and test results.
+- `docs/business_analysis.md` – explains the five SQL business analysis queries and their business purpose.
+- `docs/demo_script.md` – provides the script for demonstrating the project.
 ## 12. Conclusion
 
 This project demonstrates an end-to-end retail data engineering workflow involving extraction, loading, incremental processing, data transformation, historical snapshots, testing and SQL business analysis.
