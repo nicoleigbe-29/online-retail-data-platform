@@ -68,23 +68,27 @@ Order total reconciliation differences may occur because source order totals and
 These differences should be investigated rather than silently changing the original source values.
 
 ## 7. Conclusion
-
 The platform implements data extraction, staging, cleaning, transformation, testing and incremental loading.
 
 The dbt tests and successful pipeline runs provide evidence that the implemented data quality controls are working.
 
 ## 8. Snapshot Execution Results
 
-The dbt snapshot command was executed successfully.
-
-Both snapshots completed successfully:
+The dbt snapshot command was executed successfully using the following snapshots:
 
 - `customers_snapshot`
 - `products_snapshot`
 
 Execution results:
+
 - Passed: 2
 - Warnings: 0
 - Errors: 0
+- Skipped: 0
+- Total: 2
 
-No new records were inserted during this execution because no new changes were detected.
+Both snapshots completed successfully.
+
+The execution returned `INSERT 0 0` for both snapshots, indicating that no new historical records were inserted during this run because no new changes were detected.
+
+This confirms that the snapshot execution completed successfully.
