@@ -100,13 +100,13 @@ The revenue calculations use:
 
 The revenue and customer analysis queries include orders with the statuses pending, processing, shipped, and completed.
 
-This provides a consistent basis for the revenue-related analysis in these queries.
+These four order statuses are used consistently in the revenue and customer activity queries (Questions 1, 2, 3 and 5). This provides a consistent basis for the analysis.
 
 ## 8. Analysis Results
 
 The SQL analysis folder contains a corresponding CSV results file for each of the five queries.
 
-These CSV files provide saved outputs that can be reviewed alongside the SQL statements.
+Each CSV file contains the saved output of its corresponding SQL query. These results can be reviewed alongside the SQL statements to support business analysis and interpretation.
 
 ## 9. Conclusion
 
