@@ -50,8 +50,6 @@ The latest dbt test run completed successfully:
 
 All nine data tests passed, confirming that the configured uniqueness and not-null constraints are working correctly.
 
-
-
 ## 5. Incremental Loading and Duplicate Prevention
 
 The Python ETL pipeline uses the `updated_at` column to identify records that have changed.
@@ -75,3 +73,19 @@ These differences should be investigated rather than silently changing the origi
 The platform implements data extraction, staging, cleaning, transformation, testing and incremental loading.
 
 The dbt tests and successful pipeline runs provide evidence that the implemented data quality controls are working.
+
+## 8. Snapshot Execution Results
+
+The dbt snapshot command was executed successfully.
+
+Both snapshots completed successfully:
+
+- `customers_snapshot`
+- `products_snapshot`
+
+Execution results:
+- Passed: 2
+- Warnings: 0
+- Errors: 0
+
+No new records were inserted during this execution because no new changes were detected.
