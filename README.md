@@ -60,7 +60,9 @@ retail-data-platform-independent/
 │   ├── warehouse_erd.md
 │   ├── warehouse_grain.md
 │   ├── business_analysis.md
-│   └── demo_script.md
+│   ├── demo_script.md
+│   ├── capstone_demonstration.md
+│   └── pipeline_operations.md
 │
 ├── tests/
 ├── .env.example
@@ -186,6 +188,8 @@ The following documents provide additional information about the project:
 - `docs/data_quality.md` – documents data quality issues, cleaning activities, and test results.
 - `docs/business_analysis.md` – explains the five SQL business analysis queries and their business purpose.
 - `docs/demo_script.md` – provides the script for demonstrating the project.
-## 12. Conclusion
+- `docs/capstone_demonstration.md` – provides the written capstone project demonstration.
+- `docs/pipeline_operations.md` – explains how to run and manage the ETL pipeline.
 
+## 12. Conclusion
 This project demonstrates an end-to-end retail data engineering workflow involving extraction, loading, incremental processing, data transformation, historical snapshots, testing and SQL business analysis.

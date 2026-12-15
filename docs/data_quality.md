@@ -58,7 +58,6 @@ Watermarks are stored in the `etl.watermarks` table, while pipeline execution de
 
 The staging tables use upsert operations to prevent duplicate records during repeated loads.
 
-The second pipeline run returned zero changed rows across all seven source tables, confirming that unchanged records were not inserted again.
 
 ## 6. Source Data Limitations
 
