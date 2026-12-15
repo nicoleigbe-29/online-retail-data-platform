@@ -16,7 +16,23 @@ The warehouse uses the following schemas:
 - `analytics` – contains dimension and fact tables.
 
 
+```mermaid
+flowchart TD
+    A["Supabase PostgreSQL<br/>Source: shop schema<br/>7 source tables"]
+    B["Python ETL<br/>Pandas + SQLAlchemy"]
+    C["Local PostgreSQL<br/>Data Warehouse"]
+    D["Staging Schema<br/>Raw source data"]
+    E["dbt Transformations<br/>Staging models, snapshots<br/>Dimensions and facts"]
+    F["Analytics Schema<br/>Business-ready data"]
+    G["SQL Business Analysis<br/>5 business questions"]
 
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
 
 
 
