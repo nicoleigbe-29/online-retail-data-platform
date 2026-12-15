@@ -7,27 +7,19 @@ The Online Retail Data Platform is a data engineering project that extracts reta
 The project uses Python for extraction and loading, PostgreSQL for storage, and dbt for data transformation and testing.
 
 ## 2. Project Architecture
-
-The platform follows this data flow:
-
-**Supabase Source Database → Python ETL Pipeline → PostgreSQL Warehouse → dbt Transformations → Analytics Tables → SQL Analysis**
-
-The source database uses the `shop` schema and contains seven tables:
-
-- addresses
-- categories
-- customers
-- order_items
-- orders
-- payments
-- products
-
 The warehouse uses the following schemas:
 
-- `staging` – stores extracted source data.
+- `staging` – stores extracted raw source data.
 - `etl` – stores pipeline watermarks and execution logs.
-- `analytics` – contains transformed staging views, dimensions and fact tables.
+- `stg` – contains dbt staging views.
 - `snapshots` – stores historical customer and product records.
+- `analytics` – contains dimension and fact tables.
+
+
+
+
+
+
 
 ## 3. Technologies Used
 
@@ -65,6 +57,7 @@ retail-data-platform-independent/
 │
 ├── docs/
 │   ├── data_quality.md
+│   ├── warehouse_erd.md
 │   └── warehouse_grain.md
 │
 ├── tests/
@@ -165,22 +158,22 @@ Five SQL analysis questions are included in `sql/analysis/`:
 5. New and returning customers each month.
 
 The query results are saved as CSV files alongside the SQL queries.
-
 ## 10. Data Quality and Testing
-
 Data cleaning is performed in dbt staging models.
 
-The project includes nine dbt data tests covering uniqueness and not-null checks on important identifiers and order status.
+The project includes 66 dbt data tests covering data quality, uniqueness, not-null constraints and other validation checks.
 
-The complete dbt build completed successfully with 25 passing operations and no warnings or errors.
+The latest dbt build completed with 82 passes, 1 warning and 0 errors. The warning relates to order total reconciliation and is documented in `docs/data_quality.md`.
 
-Further details are documented in `docs/data_quality.md`.
+Further details are documented in `docs/data_quality.md`
+
 
 ## 11. Warehouse Documentation
 
 The warehouse table grain and table relationships are documented in:
 
-`docs/warehouse_grain.md`
+- `docs/warehouse_grain.md` – explains the grain of the warehouse tables.
+- `docs/warehouse_erd.md` – shows the warehouse tables and their relationships.
 
 ## 12. Conclusion
 
