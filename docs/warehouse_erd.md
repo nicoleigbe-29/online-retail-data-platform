@@ -60,14 +60,21 @@ erDiagram
         varchar status
     }
 
-    FACT_ORDER_ITEMS {
-        bigint order_item_id PK
-        bigint order_id FK
-        varchar product_key FK
-        varchar customer_key FK
-        integer date_key FK
-        integer quantity
-        numeric net_amount
+  
+   FACT_ORDER_ITEMS {
+       bigint order_item_id PK
+       bigint order_id FK
+       varchar product_key FK
+       varchar customer_key FK
+       integer date_key FK
+       integer quantity
+       numeric unit_price
+       numeric discount_pct
+       numeric net_amount
+       timestamptz created_at
+       timestamptz updated_at
+   
+
     }
 ```
 

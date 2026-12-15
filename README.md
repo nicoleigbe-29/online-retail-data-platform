@@ -110,7 +110,7 @@ Run the SQL scripts in pgAdmin to create the staging tables and ETL tracking tab
 Run the pipeline from the project root:
 
 ```bash
-python -m src.main
+python src/main.py
 ```
 
 The pipeline:
